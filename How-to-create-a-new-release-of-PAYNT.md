@@ -3,13 +3,27 @@
 This page serves as a tutorial and reminder for the maintainers of PAYNT on how to create releases.
 
 After the master branch reaches a point where we want to make a new release and all of the CI workflows are green, follow these steps to create a new release of PAYNT:
-1. bump the version in `paynt/_version.py` and `payntbind/lib/payntbind/_version.py` files to the desired version and push it to master
-2. merge `master` branch to the `stable` branch
-3. in the `pyproject.toml` file fix version of `stormpy` and `pybind11` in both the build and install dependencies to the desired version
-4. create a tag that matches the version from step 1 (i.e. if in step 1 the version was set as 0.3.2 create tag v0.3.2) on the commit that fixed the dependency version as described in step 3.
-5. push the tag to the repository
 
-After the tag is pushed, the workflow that builds new Docker images and wheels will run and new version of PAYNT will be pushed to both dockerhub and pypi
+1. in the `pyproject.toml` file fix the versions of `stormpy` and `pybind11` in both the build and install dependencies to the desired version
+
+2. bump the version in `paynt/_version.py` and `payntbind/lib/payntbind/_version.py` files to the desired version and push it to master
+
+3. check that CI built PAYNT without errors and all tests passed
+
+4. create a tag that matches the version from step 2 (i.e. if in step 2 the version was set as 0.3.2 create tag v0.3.2)
+```
+git tag -a vX.Y.Z -m "PAYNT version X.Y.Z" -s
+```
+
+5. push the tag to the repository
+```
+git push origin vX.Y.Z
+```
+
+After the tag is pushed a workflow will run which:
+- builds new Docker images and pushes them to Docker Hub 
+- builds wheels and pushes them to pypi
+- merges the `master` branch to `stable`
 
 ## Creating a test release
 

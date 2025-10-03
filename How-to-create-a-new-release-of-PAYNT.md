@@ -25,6 +25,8 @@ After the tag is pushed a workflow will run which:
 - builds wheels and pushes them to pypi
 - merges the `master` branch to `stable`
 
+6. unfix the dependency versions in `pyproject.toml` on the master branch for development
+
 ## Creating a test release
 
 If you want to test building wheels you can run the workflow `Test building wheel and upload to TestPyPI` manually from the [Actions](https://github.com/randriu/synthesis/actions) page.

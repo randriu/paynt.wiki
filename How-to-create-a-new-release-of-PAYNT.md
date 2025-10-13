@@ -4,7 +4,7 @@ This page serves as a tutorial and reminder for the maintainers of PAYNT on how 
 
 After the master branch reaches a point where we want to make a new release and all of the CI workflows are green, follow these steps to create a new release of PAYNT:
 
-1. in the `pyproject.toml` file fix the versions of `stormpy` and `pybind11` in both the build and install dependencies to the desired version
+1. in the `pyproject.toml` file fix the versions of `stormpy` and `pybind11` in both the build and install dependencies to the desired version. These versions should be based on stormpy
 
 2. bump the version in `paynt/_version.py` and `payntbind/lib/payntbind/_version.py` files to the desired version and push it to master
 

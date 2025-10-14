@@ -12,7 +12,7 @@ After the master branch reaches a point where we want to make a new release and 
 
 4. create a tag that matches the version from step 2 (i.e. if in step 2 the version was set as 0.3.2 create tag v0.3.2)
 ```
-git tag -a vX.Y.Z -m "PAYNT version X.Y.Z" -s
+git tag -a vX.Y.Z -m "PAYNT version X.Y.Z"
 ```
 
 5. push the tag to the repository

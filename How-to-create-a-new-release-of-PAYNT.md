@@ -4,28 +4,13 @@ This page serves as a tutorial and reminder for the maintainers of PAYNT on how 
 
 After the master branch reaches a point where we want to make a new release and all of the CI workflows are green, follow these steps to create a new release of PAYNT:
 
-1. in the `pyproject.toml` file fix the versions of `stormpy`, `pybind11` and `scikit-build-core` in both the build and install dependencies to the desired version. These versions should be based on stormpy
+1. run the `Prepare PAYNT release` workflow, targeting master branch and setting the desired PAYNT version and the stormpy version you want to be compatible with
 
-2. bump the version in `paynt/_version.py` and `payntbind/lib/payntbind/_version.py` files to the desired version and push it to master
+2. workflow from step 1 creates a release branch and a PR that merges the needed changes to master, after you check everything is okay merge the PR
 
-3. check that CI built PAYNT without errors and all tests passed
+3. publish a release, creating a new tag vX.Y.Z for version X.Y.Z on master
 
-4. create a tag that matches the version from step 2 (i.e. if in step 2 the version was set as 0.3.2 create tag v0.3.2)
-```
-git tag -a vX.Y.Z -m "PAYNT version X.Y.Z"
-```
-
-5. push the tag to the repository
-```
-git push origin vX.Y.Z
-```
-
-After the tag is pushed a workflow will run which:
-- builds new Docker images and pushes them to Docker Hub 
-- builds wheels and pushes them to pypi
-- merges the `master` branch to `stable`
-
-6. unfix the dependency versions in `pyproject.toml` on the master branch for development
+4. after the release workflow finishes and the release is uploaded to pypi, PR unpinning the stormpy dependency will be created and needs to be merged for development
 
 ## Creating a test release
 

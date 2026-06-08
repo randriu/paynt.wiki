@@ -10,6 +10,15 @@ After the master branch reaches a point where we want to make a new release and 
 
 3. publish a release, creating a new tag vX.Y.Z for version X.Y.Z on master
 
+    a) use this release message template:
+      
+       Requires **stormpy==1.13.2**
+
+       - change 1
+       - change 2...
+
+       **Full Changelog**: https://github.com/randriu/synthesis/compare/v0.4.0...v0.4.1
+
 4. after the release workflow finishes and the release is uploaded to pypi, PR unpinning the stormpy dependency will be created and needs to be merged for development
 
 ## Creating a test release

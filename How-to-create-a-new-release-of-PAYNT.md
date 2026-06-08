@@ -21,6 +21,8 @@ After the master branch reaches a point where we want to make a new release and 
 
 4. after the release workflow finishes and the release is uploaded to pypi, PR unpinning the stormpy dependency will be created and needs to be merged for development
 
+5. also after the release, we can remove all of the branches used for the release and pre-release versions
+
 ## Creating a test release
 
 If you want to test building wheels you can run the workflow `Test building wheel and upload to TestPyPI` manually from the [Actions](https://github.com/randriu/synthesis/actions) page.

@@ -21,7 +21,7 @@ After the master branch reaches a point where we want to make a new release and 
 
 4. after the release workflow finishes and the release is uploaded to pypi, PR unpinning the stormpy dependency will be created and needs to be merged for development
 
-5. also after the release, we can remove all of the branches used for the release and pre-release versions
+5. the merge of the PR in step 4 should also automatically cleanup all of the prerelease branches and branches created during the release workflow
 
 ## Creating a test release
 
